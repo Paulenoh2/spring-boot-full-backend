@@ -1,10 +1,9 @@
 package com.bill_app.user;
 
 import com.bill_app.number.NumberPrediction;
-
-import com.bill_app.professionals.Professional;
-import com.bill_app.properties.Property;
 import com.bill_app.soccer.SoccerPrediction;
+
+import com.bill_app.soccer_code.CodePrediction;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -57,21 +56,21 @@ public class User {
     private LocalDate birthDate;
     private String gender;
 
-    // âœ… Bi-directional relationships
+    /* ================= RELATIONSHIPS ================= */
+
+    // ===== Soccer Predictions =====
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnoreProperties("user")
     private List<SoccerPrediction> soccerPredictions;
 
+
+    // ===== Number Predictions =====
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnoreProperties("user")
     private List<NumberPrediction> numberPredictions;
 
-    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonIgnoreProperties("owner")
-    private List<Property> properties;
-
+    // ===== Code Predictions =====
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnoreProperties("user")
-    private List<Professional> professionals;
-
+    private List<CodePrediction> codePredictions;
 }
